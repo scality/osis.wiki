@@ -47,5 +47,5 @@ Legend
 | getAnonymousUser | . | . | . |
 | getConsole | . | . | . |
 | getS3Capabilities | o | x | x |
-| getInfo | . | . | . |
+| getInfo | o | o | o |
 | refreshToken  | . | . | . |
