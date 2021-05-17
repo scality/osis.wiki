@@ -31,3 +31,4 @@ By default, localhost will have access to these routes.
 
 ### Prepare OSIS machine
 [TODO] add more content here
+[TODO] Add steps to deploy OSIS within S3 Connector storage nodes to make it localhost. This will avoid any config changes needed.
