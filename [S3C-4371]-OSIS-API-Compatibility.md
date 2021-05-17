@@ -17,28 +17,29 @@ Legend
 - 'x' - implemented
 - '.' - not implemented
 - 'o' - implemented with default stub
+- '*' - Mandatory APIs to integrate with OSE for essential functions, like basic S3 bucket/object CRUD operations
 
 | API  | Milestone 1 | Milestone 2 | Milestone 3 |
 |:-----|:------------|:------------|-------------|
-| headTenant | . | . | . |
+| headTenant * | . | . | . |
 | getTenant | . | . | . |
-| updateTenant | . | . | . |
+| updateTenant * | . | . | . |
 | deleteTenant | . | . | . |
-| listTenants | x | x | x |
-| createTenant | x | x | x |
-| queryTenants | x | x | x |
-| queryUsers | . | x | x |
-| createUser | . | x | x |
-| listUsers | . | x | x |
-| getUserWithId | . | x | x |
+| listTenants * | x | x | x |
+| createTenant * | x | x | x |
+| queryTenants * | x | x | x |
+| queryUsers * | . | x | x |
+| createUser * | . | x | x |
+| listUsers * | . | x | x |
+| getUserWithId * | . | x | x |
 | headUser | . | . | . |
-| updateUserStatus | . | . | . |
-| deleteUser | . | . | . |
-| getUserWithCanonicalID | . | x | x |
-| queryCredentials | . | . | . |
-| listCredentials | . | x | x |
-| createCredential | . | x | x |
-| getCredential | . | . | . |
+| updateUserStatus * | . | . | . |
+| deleteUser * | . | . | . |
+| getUserWithCanonicalID * | . | x | x |
+| queryCredentials * | . | . | . |
+| listCredentials * | . | x | x |
+| createCredential * | . | x | x |
+| getCredential * | . | . | . |
 | updateCredentialStatus | . | . | . |
 | deleteCredential | . | . | . |
 | getUsage | o | o | o |
@@ -46,6 +47,46 @@ Legend
 | getBucketLoggingId | . | . | . |
 | getAnonymousUser | . | . | . |
 | getConsole | . | . | . |
-| getS3Capabilities | o | x | x |
-| getInfo | o | o | o |
-| refreshToken  | . | . | . |
+| getS3Capabilities * | o | x | x |
+| getInfo * | o | o | o |
+| refreshToken *  | . | . | . |
+
+
+## Required APIs
+
+Mandatory APIs to integrate with OSE for essential functions, like basic S3 bucket/object CRUD operations
+* headTenant
+* updateTenant
+* listTenants
+* createTenant
+* queryTenants
+* queryUsers
+* createUser
+* listUsers
+* getUserWithId
+* updateUserStatus
+* deleteUser
+* getUserWithCanonicalID
+* queryCredentials
+* listCredentials
+* createCredential
+* getCredential
+* getS3Capabilities
+* getInfo
+* refreshToken
+
+
+## Optional APIs
+
+Optional APIs to integrate with OSE extension platform, including statistic, tenant off-board, etc. If the optional API is not implemented, it is required to add its operationId to Info resource's not_implemented array field
+
+* getTenant
+* deleteTenant
+* headUser
+* updateCredentialStatus
+* deleteCredential
+* getUsage
+* getBucketList
+* getBucketLoggingId
+* getAnonymousUser
+* getConsole
