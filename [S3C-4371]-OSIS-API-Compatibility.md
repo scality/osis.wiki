@@ -20,7 +20,7 @@ Legend
 
 | API  | Milestone 1 | Milestone 2 | Milestone 3 |
 |:-----|:------------|:------------|-------------|
-| headTenant | o | o | o |
+| headTenant | . | . | . |
 | getTenant | . | . | . |
 | updateTenant | . | . | . |
 | deleteTenant | . | . | . |
