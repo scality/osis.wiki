@@ -1,18 +1,18 @@
 # API compatibility
 
-Reference:
-* Object Storage Interoperability Service: https://code.vmware.com/apis/1034
-* vCloud Director Object Storage Extension API: https://code.vmware.com/apis/665
-
-
 Legend:
 
 - 'x' - implemented
 - '.' - not implemented
 
- | API  | Milestone 1 | Milestone 2 | Milestone 3 |
- |:-----|:------------|:------------|-------------|
- | headTenant | . | . | . |
+## Object Storage Interoperability Service
+Reference: https://code.vmware.com/apis/1034
+
+
+
+| API  | Milestone 1 | Milestone 2 | Milestone 3 |
+|:-----|:------------|:------------|-------------|
+| headTenant | . | . | . |
 | getTenant | . | . | . |
 | updateTenant | . | . | . |
 | deleteTenant | . | . | . |
@@ -41,4 +41,4 @@ Legend:
 | getS3Capabilities | . | . | . |
 | getInfo | . | . | . |
 | refreshToken  | . | . | . |
- 
+
