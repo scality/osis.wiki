@@ -52,7 +52,7 @@ Legend
 | refreshToken *  | . | . | . |
 
 
-## Required APIs
+## Required APIs
 
 Mandatory APIs to integrate with OSE for essential functions, like basic S3 bucket/object CRUD operations
 * headTenant
