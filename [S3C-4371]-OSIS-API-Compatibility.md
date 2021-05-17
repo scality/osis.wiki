@@ -12,7 +12,33 @@ Legend:
 
  | API  | Milestone 1 | Milestone 2 | Milestone 3 |
  |:-----|:------------|:------------|-------------|
- | API1 | x | x | x |
- | API2 | x | x | x |
- | API3 | x | x | x |
+ | headTenant | . | . | . |
+| getTenant | . | . | . |
+| updateTenant | . | . | . |
+| deleteTenant | . | . | . |
+| listTenants | . | . | . |
+| createTenant | . | . | . |
+| queryTenants | . | . | . |
+| queryUsers | . | . | . |
+| createUser | . | . | . |
+| listUsers | . | . | . |
+| getUserWithId | . | . | . |
+| headUser | . | . | . |
+| updateUserStatus | . | . | . |
+| deleteUser | . | . | . |
+| getUserWithCanonicalID | . | . | . |
+| queryCredentials | . | . | . |
+| listCredentials | . | . | . |
+| createCredential | . | . | . |
+| getCredential | . | . | . |
+| updateCredentialStatus | . | . | . |
+| deleteCredential | . | . | . |
+| getUsage | . | . | . |
+| getBucketList | . | . | . |
+| getBucketLoggingId | . | . | . |
+| getAnonymousUser | . | . | . |
+| getConsole | . | . | . |
+| getS3Capabilities | . | . | . |
+| getInfo | . | . | . |
+| refreshToken  | . | . | . |
  
