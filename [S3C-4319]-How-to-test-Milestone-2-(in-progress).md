@@ -19,19 +19,16 @@ Follow this documentation to install S3 Connector.
 [Alternate] Use install CI to install RING and S3 Connector 
 [TODO] make confluence page and add a link here for install CI -> Anurag.
 
-### Ports:
-If OSIS is not deployed on the same machine as a storage node of S3 Connector these ports need to be allowed for incoming requests to storage node: `8500`, `8600`, `8000`
-
-By default, localhost will have access to these ports.
-
-### Update Vault config to allow
-If OSIS is not deployed on the same machine as a storage node of S3 Connector, then the IP address of the OSIS machine needs to be added in the S3 interface(`8500`) in the vault config of the storage node being used by OSIS, in this array: https://github.com/scality/Vault/blob/development/7.10/config.json#L13
-
-By default, localhost will have access to these routes.
-
 ## Run OSIS
 
 ### Prepare OSIS machine
 [TODO] add more content here
 
-[TODO] Add steps to deploy OSIS within S3 Connector storage nodes to make it localhost. This will avoid any config changes needed.
+[TODO] Add steps to deploy OSIS within S3 Connector storage nodes to make it run on localhost. This will avoid any security config changes needed.
+
+## Configure OSIS and S3 Connector
+
+### Prepare Network
+
+Attach a public Floating IP to the storage node on which OSIS is deployed.
+[TODO] add ports needed for communication between VMware OSE and storage node (OSIS + S3 + Vault). 
