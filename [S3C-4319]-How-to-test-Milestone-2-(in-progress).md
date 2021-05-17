@@ -34,4 +34,5 @@ Follow this documentation to install S3 Connector.
 ### Prepare Network
 
 Attach a public Floating IP to the storage node on which OSIS is deployed.
+
 [TODO] add ports needed for communication between VMware OSE and storage node (OSIS + S3 + Vault). 
