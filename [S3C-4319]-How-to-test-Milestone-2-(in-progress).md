@@ -12,11 +12,14 @@
 CREDS='username:password' 
 curl -u "$CREDS" <URL for S3 Conector package>
 ```
+
 [TODO] add a link for S3 Connector.
 
 ### Install S3 Connector
 Follow this documentation to install S3 Connector.
+
 [Alternate] Use install CI to install RING and S3 Connector 
+
 [TODO] make confluence page and add a link here for install CI -> Anurag.
 
 ## Run OSIS
