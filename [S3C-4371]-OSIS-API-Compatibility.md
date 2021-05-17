@@ -1,15 +1,20 @@
 # API compatibility
 
-Legend:
+## Epics:
+
+Milestone 1(DONE): https://scality.atlassian.net/browse/S3C-3768
+Milestone 2(IN PROGRESS): https://scality.atlassian.net/browse/S3C-3938
+Milestone 3(tickets TBD): https://scality.atlassian.net/browse/S3C-4027
+
+## Object Storage Interoperability Service
+
+Reference: https://code.vmware.com/apis/1034
+
+## Legend:
 
 - 'x' - implemented
 - '.' - not implemented
 - 'o' - implemented with default stub
-
-## Object Storage Interoperability Service
-Reference: https://code.vmware.com/apis/1034
-
-
 
 | API  | Milestone 1 | Milestone 2 | Milestone 3 |
 |:-----|:------------|:------------|-------------|
@@ -42,4 +47,3 @@ Reference: https://code.vmware.com/apis/1034
 | getS3Capabilities | o | x | x |
 | getInfo | . | . | . |
 | refreshToken  | . | . | . |
-
