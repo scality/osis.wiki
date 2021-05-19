@@ -79,6 +79,20 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
   - Update the super admin [access key ID](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties#L18) and [secret key ID](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties#L19) with that of S3 Connector
     - Default location for admin credentials in s3 connector(lab environments): `/srv/scality/s3/s3-offline/federation/env/s3config/vault/admin-clientprofile/admin1.json`
 
+
+- Run OSIS docker container by following instructions [here]()
+  - Sample command when the certificate is stored in the directory `/root`
+    ```sh
+    docker run \
+       --env-file application.properties \
+       -it \
+       -p 8443:8443 \
+       -v /root/keyStore.p12:/app/lib/osis.p12:ro,z \
+       registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c784
+    ``` 
+
+
+
 ## Configure OSIS and S3 Connector
 
 ### Prepare Network
