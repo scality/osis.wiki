@@ -15,7 +15,7 @@
 - Upgrade S3C using this package: https://eve.devsca.com/github/scality/federation/artifacts/builds/github%3Ascality%3Afederation%3Astaging-7.10.0.0.r210518092558.cbdc9c9.pre-merge.00011985/s3-offline-centos7-7.10.0.0.tar.gz
 - Documentation: https://documentation.scality.com/S3C/7.9.0/installation/upgrading_s3c/Upgrading_from_7.4.X_to_7.4.X.html
 
-Note: For credentials for downloading packages, please contact it@scality.com
+Note: For credentials to download packages, please contact it@scality.com
 
 ## Run OSIS
 
