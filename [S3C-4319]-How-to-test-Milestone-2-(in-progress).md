@@ -85,6 +85,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
     ```sh
     docker run \
        --env-file application.properties \
+       --network host
        -it \
        -p 8443:8443 \
        -v /root/keyStore.p12:/app/lib/osis.p12:ro,z \
