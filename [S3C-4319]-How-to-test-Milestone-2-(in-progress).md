@@ -27,7 +27,9 @@ docker inspect scality-vault-1 | grep Source | grep conf
                 "Source": "/scality/g1ssd1/s3/scality-vault-1/conf",
 
 # In this case the config is located at /scality/g1ssd1/s3/scality-vault-1/conf/config.json
-# Edit the config.json by adding the IP address of stateless node in the below array. Below we added `10.100.5.210`
+# Edit the config.json by adding the IP address of stateless node in the below array.
+# Below we added `10.100.5.210`
+
 .
 .
 .
@@ -59,7 +61,7 @@ docker restart scality-vault-1
 - Use a stateless node of S3 Connector to run the OSIS docker container. If stateless and stateful nodes are on the same storage nodes in the lap, you can deploy it there.
 
 - Login to docker registry:
-```
+```sh
 # You will need access to `registry.scality.com/vmware-ose-scality-dev`. For credentials and access to the image repository please contact it@scality.com.
 docker login -u <username> registry.scality.com
 
