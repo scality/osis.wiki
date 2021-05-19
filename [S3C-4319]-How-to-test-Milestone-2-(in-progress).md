@@ -71,7 +71,7 @@ docker login -u <username> registry.scality.com
 docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c784
 
 ```
-- Generate a self-signed SSL certificate and store it in a binary PKCS#12 format file with extension .p12 file. Instructions [here](https://github.com/scality/vmware-ose-scality#To-generate-PKCS12-file-for-self-signed-SSL-certificate)
+- Generate a self-signed SSL certificate and store it in a binary PKCS#12 format file with extension .p12 file. Instructions [here](https://github.com/scality/vmware-ose-scality/blob/development/1.0/README.md#to-generate-a-pkcs12-file-for-a-self-signed-ssl-certificate)
 
 - Create an application.properties environment variables file. A sample application.properties file can be found [here](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties).
   - Update server.ssl.key-store-password and server.ssl.key-alias with the .p12 file's key-store password and key-store alias, respectively.
