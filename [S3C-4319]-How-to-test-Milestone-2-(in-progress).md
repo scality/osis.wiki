@@ -52,7 +52,7 @@ docker restart scality-vault-1
 
 # Now stateless node on which OSIS is deployed should be able to communicate with Vault over port 8500 for AssumeRoleBackbeat calls
 ```
- 
+
 
 ## Run OSIS
 
@@ -104,7 +104,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
 
 ### Create Account
 
-- Log in as a vCloud Director Administrator onto vCloud Director UI(https://<vcloud-director-name>/tenant. The landing page should similar to this.
+- Log in as a vCloud Director Administrator onto vCloud Director provider portal(https://<vcloud-director-name>/provider). The landing page should similar to this.
 ![vCloud-Director-UI-administrator-login](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/vCloud-Director-UI-administrator-login.png)
 
 - Create a new organization. This will create a new tenant on vcloud Director
@@ -119,15 +119,39 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
     ![enable-tenant](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/enable-tenant.png)
   - Choose "Default" as the storage tenant ID and select "Enable". This means vCloud director will generate a new storage tenant ID.
     ![default storage tenant ID](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/default-storage-tenant-id.png)
-  - Once enabled the status should have a green check on Tenants page. This status also confirms the creation of a root user on S3Connector
+  - Once enabled the status should have a green check on the Tenants page. This status also confirms the creation of a root user on S3Connector
     ![tenant-enabled-and-root-user-created](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/tenant-enabled.png)
 
-    
+### Use Object Storage
 
-## 
+- Create a new user on Cloud Director, which will be used to login to the tenant portal
+  - On the Cloud Director provider portal(`https://<vcloud-director-name>/provider`) goto resources and open tenant portal while logged in as administrator
+    ![open-tenant-portal-as-administrator](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/open-tenant-portal-as-administrator.png)
+  - Goto the "Administration" tab and create a new user
+    ![create-new-user](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/create-new-user.png)
+  - Please add a password that will be used to login to the tenant portal and an appropriate role. Here "vApp User" role was used
+    ![new user details](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/new-user-details.png)
 
-### Prepare Network
+- Login to the tenant portal by going to: `https://<vcloud-director-name>/tenant/`
+- Enter the name of the organization/tenant created above and select "Next". In this case, "myaccount"
+  ![tenant-as-organization](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/tenant-as-organization.png)
+- Use the credentials of the user created above to login.
+  ![login-to-tenant-as-user](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/login-to-tenant-as-user.png)
 
-Attach a public Floating IP to the storage node on which OSIS is deployed.
+- Create buckets and Objects
+  - Once logged in goto object storage tab
+    ![goto-object-storage-as-user](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/goto-object-storage-as-user.png)
+  - Select "Buckets" on the left sidebar. Currently no buckets exist as this is a new tenant. create a new bucket, by selecting "Get Started"
+    ![get-started](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/create-bucket.png)
+  - Select the newly created bucket(click on bucket name) and upload objects
+    ![bucket-created](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/bucket-created.png)
 
-[TODO] add ports needed for communication between VMware OSE and storage node (OSIS + S3 + Vault). 
+## Network Troubleshooting
+
+- Ensure that the stateless node on which OSIS is running can make connections on the configured stateful node on ports, 
+  - Vault administration interface: `8600`
+  - Vault s3 interface: `8500`
+  - Nginx: `80
+  - Cloudserver - `8000` (cloudserver)
+
+- Ensure server running vCloud Director obecjt storage extension can reach the IP address of the stateless node over port `8443` on the which OSIS is runnning.
