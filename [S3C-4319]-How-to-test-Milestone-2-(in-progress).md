@@ -145,6 +145,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
     ![get-started](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/create-bucket.png)
   - Select the newly created bucket(click on bucket name) and upload objects
     ![bucket-created](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/bucket-created.png)
+    ![upload-object](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/object-uploaded.png)
 
 ## Network Troubleshooting
 
