@@ -94,7 +94,37 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
 
 
 
-## Configure OSIS and S3 Connector
+## Use Scality Application with VMWare Object Storage extension
+
+### Configure Scality OSIS and Scality S3Connector in VMware cloud director
+
+- Follow [instructions from milestone 1 validation steps](https://github.com/scality/vmware-ose-scality/blob/development/1.0/docs/milestone-1.md#osis-integration-with-vcloud-director-ose) to configure Admin and S3 endpoint.
+> - For Admin use the IP address of the stateless node on which OSIS is running with port `8443`
+> - For S3, configure any stateful node on which cloudserver is running. To route traffic through nginx use port `80`. To allow OSE to communicate directly with cloudserver use port `8000`
+
+### Create Account
+
+- Log in as a vCloud Director Administrator onto vCloud Director UI(https://<vcloud-director-name>/tenant. The landing page should similar to this.
+![vCloud-Director-UI-administrator-login](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/vCloud-Director-UI-administrator-login.png)
+
+- Create a new organization. This will create a new tenant on vcloud Director
+![create tenant](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/create-organization.png)
+
+- To create a respective account on S3Connector
+  - Go to "Object Storage" under "More"
+    ![object-storage-tab](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/object-storage.png)
+  - Select your tenant from the list of tenants(in this case "myaccount")
+    ![select-your-tenant](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/select-your-tenant.png)
+  - Enable the tenenat(disabled by default)
+    ![enable-tenant](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/enable-tenant.png)
+  - Choose "Default" as the storage tenant ID and select "Enable". This means vCloud director will generate a new storage tenant ID.
+    ![default storage tenant ID](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/default-storage-tenant-id.png)
+  - Once enabled the status should have a green check on Tenants page. This status also confirms the creation of a root user on S3Connector
+    ![tenant-enabled-and-root-user-created](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/tenant-enabled.png)
+
+    
+
+## 
 
 ### Prepare Network
 
