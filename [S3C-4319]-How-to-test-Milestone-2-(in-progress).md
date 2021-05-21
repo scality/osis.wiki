@@ -152,7 +152,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
 - Ensure that the stateless node on which OSIS is running can make connections on the configured stateful node on ports, 
   - Vault administration interface: `8600`
   - Vault s3 interface: `8500`
-  - Nginx: `80
+  - Nginx: `80`
   - Cloudserver - `8000` (cloudserver)
 
 - Ensure server running vCloud Director obecjt storage extension can reach the IP address of the stateless node over port `8443` on the which OSIS is runnning.
