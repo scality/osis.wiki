@@ -91,7 +91,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
       spring.redis.lettuce.shutdown-timeout=200ms
       osis.scality.redis.credentials.hashKey=s3credentials
       ```
-
+- TODO add steps for crypto.yml post PR merge.
 - Run OSIS docker container by following instructions [here]()
   - Sample command when the certificate is stored in the directory `/root`
     ```sh
@@ -101,6 +101,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
        -it \
        -p 8443:8443 \
        -v /root/keyStore.p12:/app/lib/osis.p12:ro,z \
+       -v /root/crypto.yml:/app/config/crypto.yml:ro,z \
        registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:<SHA1>
     ``` 
 
