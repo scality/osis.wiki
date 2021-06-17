@@ -101,7 +101,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
        -it \
        -p 8443:8443 \
        -v /root/keyStore.p12:/app/lib/osis.p12:ro,z \
-       registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c784
+       registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:<SHA1>
     ``` 
 
 
