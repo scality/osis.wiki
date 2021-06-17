@@ -78,14 +78,26 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
   - If OSIS is deployed on a stateless node update the IP address [vault endpoint](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties#L17) and [vault S3 interface endpoint](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties#L32)
   - Update the super admin [access key ID](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties#L18) and [secret key ID](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties#L19) with that of S3 Connector
     - Default location for admin credentials in s3 connector(lab environments): `/srv/scality/s3/s3-offline/federation/env/s3config/vault/admin-clientprofile/admin1.json`
-
+  - Update redis sentinel name and endpoints [here](https://github.com/scality/vmware-ose-scality/blob/development/1.0/src/main/resources/application.properties#L72)
+    - Example:
+      ```sh
+      # Redis config
+      spring.cache.type=redis
+      spring.redis.ssl=false
+      spring.redis.timeout=60000
+      spring.redis.password=
+      spring.redis.sentinel.master=scality-s3
+      spring.redis.sentinel.nodes=10.100.2.202:16379, 10.100.6.138:16380, 10.100.2.80:16379
+      spring.redis.lettuce.shutdown-timeout=200ms
+      osis.scality.redis.credentials.hashKey=s3credentials
+      ```
 
 - Run OSIS docker container by following instructions [here]()
   - Sample command when the certificate is stored in the directory `/root`
     ```sh
     docker run \
        --env-file application.properties \
-       --network host
+       --network host \
        -it \
        -p 8443:8443 \
        -v /root/keyStore.p12:/app/lib/osis.p12:ro,z \
@@ -135,7 +147,7 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
 - Login to the tenant portal by going to: `https://<vcloud-director-name>/tenant/`
 - Enter the name of the organization/tenant created above and select "Next". In this case, "myaccount"
   ![tenant-as-organization](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/tenant-as-organization.png)
-- Use the credentials of the user created above to login.
+- Use the credentials of the user-created above to log in.
   ![login-to-tenant-as-user](https://github.com/scality/vmware-ose-scality/blob/docuementation/S3C-4319-milestone-2-steps/docs/images/login-to-tenant-as-user.png)
 
 - Create buckets and Objects
@@ -155,4 +167,4 @@ docker pull registry.scality.com/vmware-ose-scality-dev/vmware-ose-scality:609c7
   - Nginx: `80`
   - Cloudserver - `8000` (cloudserver)
 
-- Ensure server running vCloud Director obecjt storage extension can reach the IP address of the stateless node over port `8443` on the which OSIS is runnning.
+- Ensure the server running vCloud Director object storage extension can reach the IP address of the stateless node over port `8443` on which OSIS is running.
