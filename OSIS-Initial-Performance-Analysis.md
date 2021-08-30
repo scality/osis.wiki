@@ -7,7 +7,7 @@ Checking the performance behavior of the OSIS service on scality cloud. As OSIS 
 
 * Credential Flow: Query/Get/Create/List Credentials
 
-## Test Cases:
+# Test Cases:
 
 * Base Case:
 
@@ -52,7 +52,7 @@ Checking the performance behavior of the OSIS service on scality cloud. As OSIS 
 | 256  | 10  | 600  |
 | 512  | 10  | 600  |
 
-## Metrics to capture:
+# Metrics to capture:
 
 * Elapsed time: Measures the elapsed time from just before sending the request to just after the last chunk of the response has been received,
 
