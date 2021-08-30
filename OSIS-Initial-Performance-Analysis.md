@@ -7,7 +7,7 @@ Checking the performance behavior of the OSIS service on scality cloud. As OSIS 
 
 * Credential Flow: Query/Get/Create/List Credentials
 
-## Test Cases:
+### Test Cases:
 
 * Base Case:
 
@@ -43,8 +43,16 @@ Checking the performance behavior of the OSIS service on scality cloud. As OSIS 
 
     * Tenant Flow, User Flow, Credential Flow
 
+| Clients (threads)  | Loop Count(number of times to execute the test per thread) | Rampup time: (Ramp-Up Period tells JMeter how long to delay before starting the next user) (in seconds)  |
+| ------------- | ------------- | ------------- |
+| 128  | 10  | 300  |
+| 256  | 10  | 300  |
+| 512  | 10  | 300  |
+| 128  | 10  | 600  |
+| 256  | 10  | 600  |
+| 512  | 10  | 600  |
 
-## Metrics to capture:
+### Metrics to capture:
 
 * Elapsed time: Measures the elapsed time from just before sending the request to just after the last chunk of the response has been received,
 
@@ -58,8 +66,31 @@ Checking the performance behavior of the OSIS service on scality cloud. As OSIS 
 
 * Throughput: Calculated as requests/unit of time. The time is calculated from the start of the first sample to the end of the last sample. The formula is: Throughput = (number of requests) / (total time).
 
-| Clients (threads)  | Loop Count(number of times to execute the test per thread) | Rampup time: (Ramp-Up Period tells JMeter how long to delay before starting the next user) (in seconds)  |
-| ------------- | ------------- |
-| 128  | 10  | 300  |
-| 128  | 10  | 300  |
-| 128  | 10  | 300  |
+Storage Node metrics using RING grafana dashboards(http://<sup-IP>/stats/):
+
+* Docker Image size
+
+* RAM/CPU/Disk usage
+
+* Report numbers to Product for tooling adjustments.
+
+
+# Test Results
+## Base Case:
+
+Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get/Create/List Credentials
+
+| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Create Tenant | 1 | 1095 | 1095 | 1095 | 1095 | 1095 | 1095 | 1095 | 0.000% | 0.91324 |
+| List Tenants | 1 | 204 | 204 | 204 | 204 | 204 | 204 | 204 | 0.000% | 4.90196 |
+| Query Tenants | 1 | 205 | 205 | 205 | 205 | 205 | 205 | 205 | 0.000% | 4.87805 |
+| Create User | 1 | 1432 | 1432 | 1432 | 1432 | 1432 | 1432 | 1432 | 0.000% | 0.69832 |
+| List Users | 1 | 292 | 292 | 292 | 292 | 292 | 292 | 292 | 0.000% | 3.42466 |
+| Query Users | 1 | 266 | 266 | 266 | 266 | 266 | 266 | 266 | 0.000% | 3.75940 |
+| Get User | 1 | 236 | 236 | 236 | 236 | 236 | 236 | 236 | 0.000% | 4.23729 |
+| Create Credential | 1 | 281 | 281 | 281 | 281 | 281 | 281 | 281 | 0.000% | 3.55872 |
+| List Credentials | 1 | 319 | 319 | 319 | 319 | 319 | 319 | 319 | 0.000% | 3.13480 |
+| Query Credentials | 1 | 278 | 278 | 278 | 278 | 278 | 278 | 278 | 0.000% | 3.59712 |
+| Get Credential | 1 | 237 | 237 | 237 | 237 | 237 | 237 | 237 | 0.000% | 4.21941 |
+| TOTAL | 11 | 440 | 278 | 1095 | 1095 | 1432 | 204 | 1432 | 0.000% | 2.23532 |
