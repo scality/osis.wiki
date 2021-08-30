@@ -76,7 +76,7 @@ Storage Node metrics using RING grafana dashboards(http://<sup-IP>/stats/):
 
 
 # Test Results
-## 1. Base Case:
+## **1. Base Case:**
 
 Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get/Create/List Credentials
 
@@ -96,8 +96,8 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | TOTAL | 11 | 440 | 278 | 1095 | 1095 | 1432 | 204 | 1432 | 0.000% | 2.23532 |
 
 ## 2. Medium load
-### i. 1 client (threads)
-#### a)(loop count) 100 x Tenant Flow, User Flow, Credential Flow
+### **i. 1 client (threads)**
+#### **a.(loop count) 100 x Tenant Flow, User Flow, Credential Flow**
 
 | Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
@@ -114,7 +114,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | Get Credential | 100 | 222 | 213 | 253 | 273 | 366 | 195 | 427 | 0.000% | 0.38650 | 0.32 | 0.14 |
 | TOTAL | 1100 | 237 | 217 | 304 | 373 | 478 | 185 | 1253 | 0.000% | 4.19926 | 5.99 | 1.58 |
 
-#### b)(loop count) 1000 x Tenant Flow, User Flow, Credential Flow
+#### **b.(loop count) 1000 x Tenant Flow, User Flow, Credential Flow**
 
 | Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
