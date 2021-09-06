@@ -80,7 +80,7 @@ Storage Node metrics using RING grafana dashboards(http://<sup-IP>/stats/):
 
 Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get/Create/List Credentials
 
-| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Create Tenant | 1 | 1095 | 1095 | 1095 | 1095 | 1095 | 1095 | 1095 | 0.000% | 0.91324 |
 | List Tenants | 1 | 204 | 204 | 204 | 204 | 204 | 204 | 204 | 0.000% | 4.90196 |
@@ -99,7 +99,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 ### **i. 1 client (threads)**
 #### **a.(loop count) 100 x Tenant Flow, User Flow, Credential Flow**
 
-| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput(per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Create Tenant | 100 | 228 | 214 | 252 | 294 | 385 | 192 | 813 | 0.000% | 0.38506 | 0.24 | 0.16 |
 | List Tenants | 100 | 222 | 216 | 251 | 265 | 276 | 196 | 279 | 0.000% | 0.38624 | 2.72 | 0.11 |
@@ -116,7 +116,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 
 #### **b.(loop count) 1000 x Tenant Flow, User Flow, Credential Flow**
 
-| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput(per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Create Tenant | 1000 | 216 | 207 | 241 | 259 | 308 | 185 | 1446 | 0.000% | 1.34937 |
 | List Tenants | 1000 | 283 | 263 | 375 | 440 | 599 | 195 | 874 | 0.000% | 1.35041 |
@@ -133,7 +133,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 
 #### **c.(loop count) 10000 x Tenant Flow, User Flow, Credential Flow**
 
-| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput(per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Create Tenant | 10000 | 219 | 211 | 243 | 257 | 322 | 183 | 1511 | 0.000% | 0.49515 |
 | List Tenants | 10000 | 940 | 1012 | 1198 | 1265 | 1410 | 190 | 2151 | 0.000% | 0.49516 |
