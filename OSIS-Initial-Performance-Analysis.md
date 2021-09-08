@@ -152,7 +152,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 #### **a.(loop count) 100 x Tenant Flow, User Flow, Credential Flow**
 
 #### **b.(loop count) 1000 x Tenant Flow, User Flow, Credential Flow**
-| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Create Tenant | 2000 | 244 | 236 | 281 | 299 | 364 | 193 | 1905 | 0.000% | 1.70639 |
 | List Tenants | 2000 | 508 | 386 | 908 | 990 | 1218 | 197 | 1633 | 0.000% | 1.70511 |
@@ -168,7 +168,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | TOTAL | 22000 | 378 | 303 | 728 | 909 | 1171 | 10 | 2914 | 2.592% | 5.25415 |
 
 #### **c.(loop count) 10000 x Tenant Flow, User Flow, Credential Flow**
-| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 Create Tenant | 20000 | 213 | 207 | 230 | 241 | 280 | 182 | 1524 | 0.000% | 0.82181
 List Tenants | 20000 | 1136 | 1160 | 1404 | 1509 | 1791 | 191 | 3224 | 0.000% | 0.82182
