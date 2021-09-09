@@ -165,6 +165,20 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 
 ### **ii. 2 clients (threads)**
 #### **a.(loop count) 100 x Tenant Flow, User Flow, Credential Flow**
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Create Tenant | 200 | 301 | 276 | 378 | 429 | 917 | 204 | 981 | 0.000% | 1.60905 |
+| List Tenants | 200 | 526 | 431 | 821 | 979 | 1262 | 293 | 2424 | 0.000% | 1.61760 |
+| Query Tenants | 200 | 398 | 337 | 597 | 696 | 940 | 238 | 1966 | 0.000% | 1.62718 |
+| Create User | 200 | 416 | 378 | 511 | 604 | 1087 | 279 | 2408 | 0.000% | 1.65669 |
+| List Users | 200 | 292 | 280 | 367 | 411 | 511 | 208 | 678 | 0.000% | 1.65842 |
+| Get User | 200 | 247 | 238 | 290 | 315 | 375 | 191 | 417 | 0.000% | 1.65784 |
+| Query Users | 200 | 253 | 242 | 290 | 329 | 457 | 198 | 548 | 0.000% | 1.65813 |
+| Create Credential | 200 | 273 | 265 | 330 | 346 | 373 | 215 | 387 | 0.000% | 1.68162 |
+| List Credentials | 200 | 370 | 360 | 488 | 552 | 615 | 225 | 806 | 0.000% | 1.67942 |
+| Get Credential | 200 | 273 | 264 | 317 | 342 | 388 | 205 | 429 | 0.000% | 1.67997 |
+| Query Credentials | 200 | 277 | 270 | 329 | 356 | 398 | 217 | 439 | 0.000% | 1.67981 |
+| TOTAL | 2200 | 329 | 289 | 450 | 557 | 920 | 2 | 2424 | 0.000% | 6.01130 |
 
 #### **b.(loop count) 1000 x Tenant Flow, User Flow, Credential Flow**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
@@ -201,6 +215,20 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 
 ### **iii. 4 clients (threads)**
 #### **a.(loop count) 100 x Tenant Flow, User Flow, Credential Flow**
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Create Tenant | 400 | 402 | 342 | 505 | 568 | 1004 | 225 | 3991 | 0.000% | 3.39121 |
+| List Tenants | 400 | 412 | 384 | 563 | 620 | 783 | 235 | 899 | 0.000% | 3.49889 |
+| Query Tenants | 400 | 355 | 328 | 486 | 585 | 741 | 227 | 902 | 0.000% | 3.50508 |
+| Create User | 400 | 516 | 471 | 666 | 755 | 1100 | 306 | 2521 | 0.000% | 2.72088 |
+| List Users | 400 | 367 | 351 | 479 | 544 | 672 | 229 | 749 | 0.000% | 2.75881 |
+| Get User | 400 | 287 | 274 | 367 | 408 | 469 | 194 | 583 | 0.000% | 2.75993 |
+| Query Users | 400 | 298 | 280 | 376 | 427 | 605 | 206 | 1001 | 0.000% | 2.76098 |
+| Create Credential | 400 | 351 | 325 | 429 | 510 | 669 | 231 | 1575 | 0.000% | 2.40310 |
+| List Credentials | 400 | 603 | 567 | 859 | 999 | 1468 | 252 | 1837 | 0.000% | 2.39943 |
+| Get Credential | 400 | 349 | 339 | 434 | 488 | 563 | 228 | 602 | 0.000% | 2.39968 |
+| Query Credentials | 400 | 354 | 344 | 442 | 473 | 570 | 241 | 658 | 0.000% | 2.39866 |
+| TOTAL | 4400 | 390 | 348 | 562 | 658 | 945 | 18 | 3991 | 0.000% | 10.13953 |
 
 #### **b.(loop count) 1000 x Tenant Flow, User Flow, Credential Flow**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
