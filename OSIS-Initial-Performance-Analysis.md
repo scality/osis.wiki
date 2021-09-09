@@ -234,8 +234,6 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 #### **c.(loop count) 10000 x Tenant Flow, User Flow, Credential Flow**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Service | # Samples | Average | Median | 90% Line | 95% Line | 99% Line | Min | Max | Error % | Throughput |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Create Tenant | 40000 | 299 | 244 | 310 | 350 | 519 | 190 | 50661 | 0.055% | 0.68171 |
 | List Tenants | 39978 | 2928 | 2125 | 3109 | 3632 | 52213 | 212 | 102299 | 0.155% | 0.68137 |
 | Query Tenants | 39916 | 2598 | 2099 | 3027 | 3498 | 6046 | 198 | 102378 | 79.860% | 0.68030 |
