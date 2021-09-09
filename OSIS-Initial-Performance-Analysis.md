@@ -205,9 +205,9 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 #### **b.(loop count) 1000 x Tenant Flow, User Flow, Credential Flow**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Create Tenant | 4000 | 359 | 310 | 465 | 554 | 819 | 202 | 50642 | 0.025% | 0.81913 |
-| List Tenants | 3999 | 2291 | 2363 | 4231 | 4805 | 6688 | 229 | 10859 | 0.000% | 0.81932 |
-| Query Tenants | 3999 | 2191 | 2234 | 4073 | 4685 | 6242 | 207 | 53567 | 15.704% | 0.81898 |
+| Create Tenant | 4000 | 359 | 310 | 465 | 554 | 819 | 202 | 50642 | 0.000% | 0.81913 |
+| List Tenants | 4000 | 2291 | 2363 | 4231 | 4805 | 6688 | 229 | 10859 | 0.000% | 0.81932 |
+| Query Tenants | 4000 | 2191 | 2234 | 4073 | 4685 | 6242 | 207 | 53567 | 15.704% | 0.81898 |
 | Create User | 4000 | 733 | 634 | 1029 | 1230 | 2008 | 320 | 50962 | 0.000% | 0.73567 |
 | List Users | 4000 | 783 | 701 | 1113 | 1321 | 1912 | 243 | 50933 | 0.000% | 0.73601 |
 | Get User | 4000 | 325 | 285 | 413 | 483 | 693 | 198 | 50465 | 0.000% | 0.73603 |
@@ -216,7 +216,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | List Credentials | 4000 | 1761 | 1739 | 2557 | 2853 | 3480 | 260 | 6089 | 0.000% | 1.13248 |
 | Get Credential | 4000 | 668 | 590 | 994 | 1240 | 2070 | 209 | 3759 | 41.325% | 1.13250 |
 | Query Credentials | 4000 | 670 | 594 | 1004 | 1228 | 1845 | 211 | 4215 | 41.325% | 1.13249 |
-| TOTAL | 44006 | 1249 | 632 | 3224 | 3922 | 5496 | 16 | 53567 | 18.032% | 3.17494 |
+| TOTAL | 44000 | 1249 | 632 | 3224 | 3922 | 5496 | 16 | 53567 | 18.032% | 3.17494 |
 
 #### **c.(loop count) 10000 x Tenant Flow, User Flow, Credential Flow**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
