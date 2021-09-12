@@ -234,6 +234,21 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 #### **c.(loop count) 10000 x Tenant Flow, User Flow, Credential Flow**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Create Tenant | 40000 | 457 | 348 | 511 | 581 | 827 | 196 | 51911 | 0.280% | 0.59384 |
+| List Tenants | 39888 | 3354 | 2251 | 3238 | 3668 | 52728 | 232 | 105708 | 0.278% | 0.59220 |
+| Query Tenants | 39777 | 2857 | 2153 | 3105 | 3475 | 52149 | 212 | 102621 | 80.197% | 0.59054 |
+| Create User | 40000 | 736 | 558 | 877 | 1031 | 1609 | 273 | 52377 | 0.090% | 0.92399 |
+| List Users | 39964 | 801 | 623 | 902 | 1023 | 1567 | 225 | 51783 | 0.000% | 0.92323 |
+| Get User | 39964 | 653 | 256 | 363 | 418 | 1286 | 185 | 100585 | 0.000% | 0.92323 |
+| Query Users | 39964 | 2083 | 1550 | 2303 | 2624 | 4678 | 303 | 101982 | 100.000% | 0.92321 |
+| Create Credential | 40000 | 299 | 280 | 386 | 426 | 543 | 197 | 1840 | 0.000% | 1.25570 |
+| List Credentials | 40000 | 1769 | 1202 | 3538 | 3791 | 4323 | 240 | 26304 | 0.000% | 1.25562 |
+| Get Credential | 40000 | 545 | 528 | 698 | 753 | 892 | 216 | 4822 | 88.335% | 1.25561 |
+| Query Credentials | 40000 | 560 | 547 | 711 | 768 | 908 | 212 | 5241 | 88.335% | 1.25561 |
+| TOTAL | 439557 | 1282 | 604 | 2430 | 3013 | 4012 | 9 | 105708 | 32.485% | 3.08440 |
+
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Create Tenant | 40000 | 299 | 244 | 310 | 350 | 519 | 190 | 50661 | 0.055% | 0.68171 |
 | List Tenants | 39978 | 2928 | 2125 | 3109 | 3632 | 52213 | 212 | 102299 | 0.155% | 0.68137 |
 | Query Tenants | 39916 | 2598 | 2099 | 3027 | 3498 | 6046 | 198 | 102378 | 79.860% | 0.68030 |
@@ -264,7 +279,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | List Credentials | 1280 | 23265 | 21537 | 42782 | 46878 | 49896 | 294 | 52313 | 0.000% | 2.02162 |
 | Get Credential | 1280 | 1133 | 1030 | 1791 | 2116 | 2663 | 277 | 3883 | 2.734% | 2.02142 |
 | Query Credentials | 1280 | 1126 | 1026 | 1794 | 2033 | 2847 | 272 | 4478 | 2.734% | 2.02101 |
-| TOTAL | 14336 | 5239 | 1618 | 15808 | 23076 | 42481 | 0 | 52313 | 0.488% | 8.83323 |
+| TOTAL | 14080 | 5239 | 1618 | 15808 | 23076 | 42481 | 0 | 52313 | 0.488% | 8.83323 |
 
 #### **b.Thread count: 256; Loop count: 10; Ramp up Time: 300 seconds (Tenant Flow, User Flow, Credential Flow)**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
@@ -280,7 +295,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | List Credentials | 2560 | 43523 | 40955 | 79488 | 88908 | 102753 | 367 | 128065 | 0.742% | 1.61626 |
 | Get Credential | 2560 | 32740 | 38320 | 57646 | 68793 | 115036 | 318 | 176244 | 44.414% | 1.61584 |
 | Query Credentials | 2560 | 10913 | 4996 | 30916 | 45359 | 61223 | 322 | 119967 | 43.711% | 1.61550 |
-| TOTAL | 24208 | 19116 | 9191 | 48694 | 58728 | 96013 | 0 | 180099 | 19.832% | 8.16206 |
+| TOTAL | 23706 | 19116 | 9191 | 48694 | 58728 | 96013 | 0 | 180099 | 19.832% | 8.16206 |
 
 #### **c.Thread count: 512; Loop count: 10; Ramp up Time: 300 seconds (Tenant Flow, User Flow, Credential Flow)**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
@@ -296,4 +311,4 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | List Credentials | 5120 | 45767 | 37595 | 93829 | 127230 | 137075 | 476 | 212294 | 7.344% | 2.26739 |
 | Get Credential | 5120 | 62269 | 47196 | 127268 | 127321 | 147630 | 336 | 191381 | 65.039% | 2.26712 |
 | Query Credentials | 5120 | 34956 | 7568 | 127223 | 127232 | 138756 | 377 | 190482 | 61.348% | 2.26702 |
-| TOTAL | 42714 | 42539 | 34759 | 127218 | 127259 | 133982 | 0 | 212294 | 37.770% | 8.50567 |
+| TOTAL | 42708 | 42539 | 34759 | 127218 | 127259 | 133982 | 0 | 212294 | 37.770% | 8.50567 |
