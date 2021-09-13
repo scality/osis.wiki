@@ -265,6 +265,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 
 ## **3. Stress/Rampup testing:**
 
+### Ramp up Time: 300 seconds
 #### **a.Thread count: 128; Loop count: 10; Ramp up Time: 300 seconds (Tenant Flow, User Flow, Credential Flow)**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
@@ -312,3 +313,39 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | Get Credential | 5120 | 62269 | 47196 | 127268 | 127321 | 147630 | 336 | 191381 | 65.039% | 2.26712 |
 | Query Credentials | 5120 | 34956 | 7568 | 127223 | 127232 | 138756 | 377 | 190482 | 61.348% | 2.26702 |
 | TOTAL | 42708 | 42539 | 34759 | 127218 | 127259 | 133982 | 0 | 212294 | 37.770% | 8.50567 |
+
+### Ramp up Time: 600 seconds
+#### **a.Thread count: 128; Loop count: 10; Ramp up Time: 600 seconds (Tenant Flow, User Flow, Credential Flow)**
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Create Tenant | 1280 | 248 | 233 | 310 | 343 | 423 | 170 | 2602 | 0.000% | 2.12017 |
+| List Tenants | 1280 | 356 | 321 | 508 | 642 | 970 | 179 | 1264 | 0.000% | 2.12829 |
+| Query Tenants | 1280 | 287 | 254 | 384 | 533 | 798 | 164 | 1124 | 0.000% | 2.12851 |
+| Create User | 1280 | 387 | 372 | 486 | 540 | 650 | 240 | 1531 | 0.000% | 2.10583 |
+| List Users | 1280 | 354 | 341 | 496 | 548 | 633 | 183 | 887 | 0.000% | 2.10972 |
+| Get User | 1280 | 233 | 226 | 289 | 319 | 373 | 167 | 467 | 0.000% | 2.10954 |
+| Query Users | 1280 | 238 | 228 | 295 | 321 | 399 | 163 | 1302 | 0.000% | 2.10953 |
+| Create Credential | 1280 | 414 | 344 | 674 | 795 | 1165 | 195 | 1599 | 0.000% | 1.95097 |
+| List Credentials | 1280 | 3093 | 1411 | 7207 | 7872 | 9177 | 199 | 11146 | 0.000% | 1.94766 |
+| Get Credential | 1280 | 499 | 407 | 848 | 965 | 1280 | 194 | 1806 | 2.812% | 1.94792 |
+| Query Credentials | 1280 | 490 | 418 | 820 | 936 | 1204 | 194 | 1824 | 2.812% | 1.94773 |
+| TOTAL | 14336 | 589 | 305 | 759 | 1229 | 7014 | 0 | 11146 | 0.502% | 7.65994 |
+
+#### **b.Thread count: 256; Loop count: 10; Ramp up Time: 600 seconds (Tenant Flow, User Flow, Credential Flow)**
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Create Tenant | 2560 | 1255 | 465 | 3396 | 5431 | 9923 | 196 | 19242 | 0.000% | 3.08291 |
+| List Tenants | 2560 | 5324 | 1562 | 13969 | 15973 | 20674 | 208 | 32834 | 0.000% | 3.08840 |
+| Query Tenants | 2560 | 5192 | 1263 | 13870 | 15757 | 20912 | 193 | 32122 | 2.617% | 3.08823 |
+| Create User | 2560 | 554 | 532 | 766 | 844 | 987 | 265 | 1659 | 0.000% | 4.19142 |
+| List Users | 2560 | 457 | 443 | 634 | 713 | 873 | 178 | 1275 | 0.000% | 4.19930 |
+| Get User | 2560 | 280 | 267 | 367 | 412 | 494 | 167 | 823 | 0.000% | 4.19946 |
+| Query Users | 2560 | 293 | 273 | 383 | 433 | 544 | 167 | 2456 | 0.000% | 4.19961 |
+| Create Credential | 2560 | 10781 | 3450 | 27987 | 29324 | 35753 | 190 | 50008 | 29.922% | 2.59994 |
+| List Credentials | 2560 | 8996 | 7924 | 16482 | 19795 | 28927 | 188 | 47764 | 0.156% | 2.59663 |
+| Get Credential | 2560 | 3621 | 2871 | 6751 | 8831 | 24780 | 185 | 43164 | 39.844% | 2.59548 |
+| Query Credentials | 2560 | 3682 | 3044 | 6809 | 9105 | 20895 | 179 | 42979 | 39.961% | 2.59489 |
+| TOTAL | 28672 | 3610 | 600 | 11338 | 16377 | 28247 | 0 | 50008 | 10.045% | 11.79143 |
+
+#### **c.Thread count: 512; Loop count: 10; Ramp up Time: 600 seconds (Tenant Flow, User Flow, Credential Flow)**
+| Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
