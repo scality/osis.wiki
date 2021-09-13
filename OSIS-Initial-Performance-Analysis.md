@@ -329,7 +329,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | List Credentials | 1280 | 3093 | 1411 | 7207 | 7872 | 9177 | 199 | 11146 | 0.000% | 1.94766 |
 | Get Credential | 1280 | 499 | 407 | 848 | 965 | 1280 | 194 | 1806 | 2.812% | 1.94792 |
 | Query Credentials | 1280 | 490 | 418 | 820 | 936 | 1204 | 194 | 1824 | 2.812% | 1.94773 |
-| TOTAL | 14336 | 589 | 305 | 759 | 1229 | 7014 | 0 | 11146 | 0.502% | 7.65994 |
+| TOTAL | 14080 | 600 | 309 | 767 | 1254 | 7036 | 163 | 11146 | 0.511% | 7.52315 |
 
 #### **b.Thread count: 256; Loop count: 10; Ramp up Time: 600 seconds (Tenant Flow, User Flow, Credential Flow)**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
@@ -345,7 +345,7 @@ Simple flow → Query/Create/List Tenant,  Query/Get/Create/List User, Query/Get
 | List Credentials | 2560 | 8996 | 7924 | 16482 | 19795 | 28927 | 188 | 47764 | 0.156% | 2.59663 |
 | Get Credential | 2560 | 3621 | 2871 | 6751 | 8831 | 24780 | 185 | 43164 | 39.844% | 2.59548 |
 | Query Credentials | 2560 | 3682 | 3044 | 6809 | 9105 | 20895 | 179 | 42979 | 39.961% | 2.59489 |
-| TOTAL | 28672 | 3610 | 600 | 11338 | 16377 | 28247 | 0 | 50008 | 10.045% | 11.79143 |
+| TOTAL | 28160 | 3676 | 617 | 11447 | 16472 | 28299 | 167 | 50008 | 10.227% | 11.58087 |
 
 #### **c.Thread count: 512; Loop count: 10; Ramp up Time: 600 seconds (Tenant Flow, User Flow, Credential Flow)**
 | Service | # Samples | Average (ms) | Median (ms) | 90% Line (ms) | 95% Line (ms) | 99% Line (ms) | Min (ms) | Max (ms) | Error % | Throughput (per second) |
